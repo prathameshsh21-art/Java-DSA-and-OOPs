@@ -1,41 +1,47 @@
-public static void SecondLargest(int [] array, int n){
+// 2nd Largest
 
-    if(n < 2){
-        IO.println("SecondLargest elemnt does not exist");
-    }
+import java.util.ArrayList;
 
-    int max = array[0];
-    int SecondLargest = Integer.MIN_VALUE;
+public static int SecondLargest(int [] nums, int n){
+    int Largest = Integer.MIN_VALUE;
+    int SecondL = Integer.MIN_VALUE;
 
-    for(int i=1; i < array.length -1 ; i++){
-        if(array[i] == array[i+1]){
-            SecondLargest = max;
+    for(int i=0; i < n; i++){
+        if(Largest < nums[i]){
+            SecondL = Largest;
+            Largest = nums[i];
+        }else if(Largest > nums[i] && nums[i] > SecondL){
+            SecondL = nums[i];
         }
     }
-
-    for(int i=1; i < array.length; i++){
-        if( max < array[i]){
-            SecondLargest = max;
-            max = array[i];
-        }
-        if(max > array[i] && SecondLargest < array[i]){
-            SecondLargest = array[i];
-        }
-      
-    }
-    IO.println(max);
-    if(SecondLargest == Integer.MIN_VALUE){
-        IO.println("Second element does not exist");
-    }else{
-        IO.println("Second largest : "+SecondLargest);
-    }
-    
+    return SecondL;
 }
 
-void main(){
-    // int [] array = {2,3,1,4,5,0,19,98,97,100,99};
-    int [] array = {10,10};
-    int n = array.length;
+public static void SecondLargestUsingFrameWorks(int [] nums, int n){
+    HashMap <Integer,Boolean> map = new HashMap<>();
+    for(int i=0; i < n; i++){
+        map.put(nums[i], true);
+    }
 
-    SecondLargest(array, n);
+    ArrayList<Integer> list = new ArrayList<>(map.keySet());
+    Collections.sort(list);
+
+    if(list.size()  < 2){
+        IO.print("SecondLargest element does not exist");
+        return;
+    }
+
+    int SecondLargest = list.get(list.size()-2);
+    IO.println("Second Largest is : " + SecondLargest);
+}
+void main(){
+    int [] nums = {5,5,5};
+    // int [] nums = {1,4,2,3,10,8,7,9};
+    int n = nums.length;
+
+    // int result = SecondLargest(nums, n);
+    // IO.println("Second Largest : "+ result);
+    
+    SecondLargestUsingFrameWorks(nums, n);
+    
 }
