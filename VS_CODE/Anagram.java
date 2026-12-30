@@ -1,3 +1,4 @@
+// TC:O(n^2+n) and SC:O(1)
 public static boolean anagram(String str1,String str2,int n, int m){
     if(n == m){
         for(int k=0; k<n; k++){
