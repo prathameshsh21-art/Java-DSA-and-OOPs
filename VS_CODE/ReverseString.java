@@ -1,3 +1,4 @@
+// ReverseString TC:O(n) and SC:O(n)
 private static void ReverseString(String str,int n){
     str = str.toUpperCase();
     StringBuilder sb = new StringBuilder(str);
