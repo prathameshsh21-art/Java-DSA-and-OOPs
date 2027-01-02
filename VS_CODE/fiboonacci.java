@@ -1,42 +1,33 @@
-public static void Fiboonacci(int n,int first, int second){
+private static void Fibonacci(int a,int b,int n){
     if(n <= 0){
         return ;
     }
-
-    IO.println(first);
-    if(n==1){
+    IO.println(a);
+    if(n == 1){
         return;
     }
-
-    IO.println(second);
+    IO.println(b);
+    
 
     for(int i=0; i < n-2; i++){
-        int next = first + second;
+        int next = a + b;
         IO.println(next);
 
-        first = second;
-        second = next;
+        a = b;
+        b = next;
     }
 }
 void main(){
     Scanner sc = new Scanner(System.in);
-    IO.print("Enter n number: ");
+
+    IO.print("enter the length:");
     int n = sc.nextInt();
+    
+    IO.print("Enter first number: ");
+    int a = sc.nextInt();
+    
+    IO.print("Enter second number: ");
+    int b = sc.nextInt();
 
-  
-    if(n == 1){
-        IO.print("Enter first number: ");
-        int first = sc.nextInt();
-
-        IO.println(first);
-
-    }else if(n >= 2){
-        IO.print("Enter first number: ");
-        int first = sc.nextInt();
-
-        IO.print("Enter second number: ");
-        int second = sc.nextInt();
-
-        Fiboonacci(n, first, second);
-        }
+    Fibonacci(a, b, n);
 }
